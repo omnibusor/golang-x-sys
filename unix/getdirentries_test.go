@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"slices"
+	"sort"
 	"testing"
 
 	"golang.org/x/sys/unix"
@@ -70,9 +70,18 @@ func testGetdirentries(t *testing.T, count int) {
 		}
 	}
 
-	slices.Sort(names)
-	slices.Sort(names2)
-	if !slices.Equal(names, names2) {
+	sort.Strings(names)
+	sort.Strings(names2)
+	equal := len(names) == len(names2)
+	if equal {
+		for i := range names {
+			if names[i] != names2[i] {
+				equal = false
+				break
+			}
+		}
+	}
+	if !equal {
 		t.Errorf("names don't match\n names: %q\nnames2: %q", names, names2)
 	}
 }

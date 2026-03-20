@@ -2,13 +2,10 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build go1.21
-
 package windows_test
 
 import (
 	"fmt"
-	"slices"
 	"testing"
 
 	"golang.org/x/sys/windows"
@@ -31,12 +28,21 @@ func TestEnvironUTF8(t *testing.T) {
 	}
 
 	testEnvVariable1 := fmt.Sprintf("%s=%s", testEnvVariable1Key, testEnvVariable1Val)
-	if !slices.Contains(env, testEnvVariable1) {
+	if !containsStr(env, testEnvVariable1) {
 		t.Fatalf("expected to find %s in env", testEnvVariable1)
 	}
 
 	testEnvVariable2 := fmt.Sprintf("%s=%s", testEnvVariable2Key, testEnvVariable2Val)
-	if !slices.Contains(env, testEnvVariable2) {
+	if !containsStr(env, testEnvVariable2) {
 		t.Fatalf("expected to find %s in env", testEnvVariable2)
 	}
+}
+
+func containsStr(ss []string, s string) bool {
+	for _, v := range ss {
+		if v == s {
+			return true
+		}
+	}
+	return false
 }

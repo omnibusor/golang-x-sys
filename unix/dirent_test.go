@@ -12,7 +12,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
-	"slices"
+	"sort"
 	"strconv"
 	"strings"
 	"testing"
@@ -72,7 +72,7 @@ func TestDirent(t *testing.T) {
 		}
 	}
 
-	slices.Sort(names)
+	sort.Strings(names)
 	t.Logf("names: %q", names)
 
 	if len(names) != 10 {
@@ -107,7 +107,7 @@ func TestDirentRepeat(t *testing.T) {
 	d := t.TempDir()
 
 	var files []string
-	for i := range N {
+	for i := 0; i < N; i++ {
 		files = append(files, fmt.Sprintf("file%d", i))
 	}
 	for _, file := range files {
@@ -145,9 +145,18 @@ func TestDirentRepeat(t *testing.T) {
 	}
 
 	// Check results
-	slices.Sort(files)
-	slices.Sort(files2)
-	if !slices.Equal(files, files2) {
+	sort.Strings(files)
+	sort.Strings(files2)
+	equal := len(files) == len(files2)
+	if equal {
+		for i := range files {
+			if files[i] != files2[i] {
+				equal = false
+				break
+			}
+		}
+	}
+	if !equal {
 		t.Errorf("bad file list: want\n%q\ngot\n%q", files, files2)
 	}
 }

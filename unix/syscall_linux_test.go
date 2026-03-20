@@ -367,7 +367,7 @@ func TestTime(t *testing.T) {
 
 	var now time.Time
 
-	for range 10 {
+	for _i := 0; _i < 10; _i++ {
 		ut, err = unix.Time(nil)
 		if err != nil {
 			t.Fatalf("Time: %v", err)
@@ -555,7 +555,7 @@ func TestSchedSetaffinity(t *testing.T) {
 	cpu = 1
 	if !oldMask.IsSet(cpu) {
 		newMask.Zero()
-		for i := range len(oldMask) {
+		for i := 0; i < len(oldMask); i++ {
 			if oldMask.IsSet(i) {
 				newMask.Set(i)
 				break
